@@ -31,7 +31,7 @@ WPS 只给了一个"连坐"开关：取消勾选"启用填充柄和单元格拖�
 | 双击列标题边界 | 保持原生：自适应列宽 |
 | 没有黑色十字的位置双击 | 不拦截，完全走原生逻辑 |
 
-以上行为均已实测验证：四向边框拦截后不跳不滚、可键盘输入；大表超出屏幕时也不滚动；关闭表格重开后仍生效。
+以下结果来自作者本机实测环境：四向边框拦截后不跳不滚、可键盘输入；大表超出屏幕时也不滚动；关闭表格重开后仍生效；不保证适用于所有版本或所有环境。
 
 ## 怎么做到的
 
@@ -43,7 +43,7 @@ WPS 表格处理鼠标时，内部会先做一次**命中测试**，判断鼠标
 2. **只认四向边框**。填充柄同样是黑色十字，但命中类型不同，所以能精确排除；单元格内部和其他区域一律放行；
 3. **只拦这一种双击**：命中为四向边框时，把这次双击截下来，改为按 F2 进入当前单元格编辑；其余操作全部原样交给 WPS。
 
-技术形态（高层）：读取软件自身的命中测试结果，只在"命中四向边框 + 双击"时在交互层把这次双击改为进入编辑（F2）。具体函数地址、偏移、命中枚举值随 WPS 版本变化，需在自己电脑上按实际版本适配，本仓库不包含这些内容。
+技术形态（高层）：读取软件自身的命中测试结果，只在"命中四向边框 + 双击"时在交互层把这次双击改为进入编辑（F2）。具体内部定位与返回类型随 WPS 版本变化，需在自己电脑上按实际版本适配，本仓库不包含这些内容。
 
 ### 为什么不用更简单的办法
 
@@ -72,7 +72,7 @@ WPS 表格处理鼠标时，内部会先做一次**命中测试**，判断鼠标
 
 ## 状态
 
-概念已验证可行。本仓库只记录问题、原理、效果与适配边界，不提供代码、地址或实现步骤；适配由使用者在自己电脑上完成。
+概念已验证可行。本仓库只记录问题、原理、效果与适配边界，不提供代码、地址或实现步骤；适配由使用者在自己电脑上完成。本思路只涉及界面交互，不涉及授权、激活、完整性校验或 DRM。
 
 ## 许可
 
@@ -113,7 +113,7 @@ WPS only offers an all-or-nothing switch: unchecking "Enable fill handle and cel
 | Double-click a column header boundary | Native behavior preserved: auto-fit column width |
 | Double-click where there is no black cross | Not intercepted; native logic runs |
 
-All behaviors above have been verified by hands-on testing: after interception, four-direction border double-clicks neither jump nor scroll and keyboard input works; large sheets extending beyond the screen do not scroll; the guard still works after closing and reopening the spreadsheet.
+The following results come from the author's local test environment: after interception, four-direction border double-clicks neither jump nor scroll and keyboard input works; large sheets extending beyond the screen do not scroll; the guard still works after closing and reopening the spreadsheet. No guarantee is made for other versions or environments.
 
 ## How it works
 
@@ -125,7 +125,7 @@ The idea in three sentences:
 2. **Recognize only the four borders.** The fill handle is also a black cross, but it has a different hit type, so it can be excluded precisely; cell interiors and other regions are always let through;
 3. **Intercept only this one kind of double-click**: when the hit test says border, swallow that double-click and instead enter edit mode (F2) in the current cell; everything else is passed to WPS untouched.
 
-Technical form (high level): read the software's own hit-test result, and only when "four-direction border hit + double-click" occurs, turn that double-click into entering edit mode (F2) at the interaction layer. Specific function addresses, offsets, and hit enum values vary across WPS versions and must be adapted locally for your installed version; this repository does not include them.
+Technical form (high level): read the software's own hit-test result, and only when "four-direction border hit + double-click" occurs, turn that double-click into entering edit mode (F2) at the interaction layer. Specific internal locations and return types vary across WPS versions and must be adapted locally for your installed version; this repository does not include them.
 
 ### Why not simpler approaches
 
@@ -154,7 +154,7 @@ Technical form (high level): read the software's own hit-test result, and only w
 
 ## Status
 
-The concept has been verified. This repository documents the problem, the principle, the observed behavior, and adaptation boundaries only. It provides no code, addresses, or implementation steps; adaptation is left to users on their own machines.
+The concept has been verified. This repository documents the problem, the principle, the observed behavior, and adaptation boundaries only. It provides no code, addresses, or implementation steps; adaptation is left to users on their own machines. This idea concerns UI interaction only and does not involve licensing, activation, integrity checks, or DRM.
 
 ## License
 
